@@ -1,0 +1,11 @@
+{
+  "name": "fenn-crm",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.16" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "import:contacts": "node --env-file-if-exists=.env import.mjs",
+    "test": "node --test --experimental-test-isolation=none"
+  }
+}

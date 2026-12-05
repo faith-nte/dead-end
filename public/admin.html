@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fenn Digital CRM</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/admin.js"></script>
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a href="/admin/" class="brand"><span class="monogram" aria-hidden="true">F</span> Fenn Digital <span class="crm-label">CRM</span></a>
+    <nav aria-label="CRM"><a id="contacts-link" href="/admin/">Contacts</a><a id="calendar-link" href="/admin/calendar">Calendar</a></nav>
+    <a class="outline preview" href="/book/freedom-15-website">Booking page ↗</a>
+  </header>
+  <main class="admin-shell">
+    <section id="contacts" hidden>
+      <div class="section-heading">
+        <div><h1>Contacts</h1><p class="muted" id="contact-total"></p></div>
+        <div class="actions">
+          <button class="outline" id="import-file" type="button">Import JSON</button>
+          <button class="primary" id="import-archive" type="button">Import Fenn archive</button>
+          <input id="contact-file" type="file" accept=".json,application/json" hidden>
+        </div>
+      </div>
+      <p id="import-status" role="status"></p>
+      <div class="card">
+        <div class="filter"><label for="contact-search">Search contacts</label><input id="contact-search" type="search" placeholder="Name, email, phone or tag"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Tags</th></tr></thead>
+            <tbody id="contact-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager"><button class="outline" type="button" id="page-previous">Previous</button><span id="page-label"></span><button class="outline" type="button" id="page-next">Next</button></div>
+      </div>
+      <dialog id="contact-dialog">
+        <div class="dialog-heading"><h2 id="contact-name">Contact details</h2><form method="dialog"><button class="outline" type="submit">Close</button></form></div>
+        <p id="contact-company"></p>
+        <section aria-labelledby="notes-heading"><h3 id="notes-heading">Notes</h3><ul id="contact-notes"></ul></section>
+        <section aria-labelledby="tasks-heading"><h3 id="tasks-heading">Tasks</h3><ul id="contact-tasks"></ul></section>
+        <p id="contact-detail-status" role="status"></p>
+      </dialog>
+    </section>
+    <section id="calendar" hidden>
+      <div class="section-heading">
+        <div><h1>Calendar</h1><p class="muted">Manage appointment availability and Google Calendar conflicts.</p></div>
+        <a href="/book/freedom-15-website" class="primary">Open booking page</a>
+      </div>
+      <div class="admin-grid">
+        <section class="card settings-card">
+          <h2>Booking settings</h2>
+          <form id="schedule-form">
+            <label>Appointment name <input name="title" maxlength="100" required></label>
+            <label>Time zone <input name="timezone" placeholder="Europe/London" required></label>
+            <fieldset><legend>Working days</legend><div id="weekdays" class="weekdays"></div></fieldset>
+            <div class="form-grid">
+              <label>Opens <input name="start" type="time" required></label>
+              <label>Closes <input name="end" type="time" required></label>
+              <label>Duration (min) <input name="duration" type="number" min="5" max="180" required></label>
+              <label>Start times every (min) <input name="interval" type="number" min="5" max="180" required></label>
+              <label>Buffer before (min) <input name="before" type="number" min="0" max="180" required></label>
+              <label>Buffer after (min) <input name="after" type="number" min="0" max="180" required></label>
+              <label>Minimum notice (min) <input name="notice" type="number" min="0" max="10080" required></label>
+              <label>Booking window (days) <input name="horizon" type="number" min="1" max="90" required></label>
+            </div>
+            <label class="check"><input name="enabled" type="checkbox"> Enable public booking</label>
+            <p id="schedule-status" role="status"></p>
+            <button class="primary" type="submit">Save booking settings</button>
+          </form>
+        </section>
+        <section class="card settings-card">
+          <h2>Google Calendar</h2>
+          <p id="google-status" class="muted" role="status"></p>
+          <a id="google-connect" class="outline" href="/admin/google/connect" hidden>Connect Google Calendar</a>
+          <form id="calendars-form" hidden>
+            <label>Calendar that receives bookings <select id="google-target" required></select></label>
+            <fieldset><legend>Check for conflicts on</legend><p class="muted compact">The calendar that receives bookings is checked automatically.</p><div id="google-conflicts" class="conflict-list"></div></fieldset>
+            <button class="primary" type="submit">Save calendar choices</button>
+          </form>
+        </section>
+      </div>
+      <section class="card upcoming" aria-labelledby="appointments-heading">
+        <h2 id="appointments-heading">Appointments</h2>
+        <p id="appointments-status" role="status"></p>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">Time</th><th scope="col">Contact</th><th scope="col">Status</th></tr></thead><tbody id="booking-rows"></tbody></table>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

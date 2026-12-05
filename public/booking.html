@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a consultation | Fenn Digital</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/booking.js"></script>
+</head>
+<body class="booking-body">
+  <main class="booking-shell">
+    <aside class="booking-intro">
+      <div class="brand"><span class="monogram" aria-hidden="true">F</span> Fenn Digital</div>
+      <div class="intro-copy">
+        <p class="eyebrow">BOOK A CALL</p>
+        <h1 id="event-title">Website consultation</h1>
+        <p id="duration" class="event-duration"></p>
+        <p class="intro-description">Tell us about your project and what you’d like your website to do for your business.</p>
+      </div>
+    </aside>
+    <section class="booking-panel" aria-labelledby="booking-heading">
+      <div id="picker">
+        <h2 id="booking-heading">Choose a date and time</h2>
+        <p class="muted" id="timezone"></p>
+        <div id="controls" hidden>
+          <div class="date-header">
+            <h3 id="month"></h3>
+            <div class="arrows">
+              <button id="previous" aria-label="Scroll to earlier dates" type="button" class="outline icon">‹</button>
+              <button id="next" aria-label="Scroll to later dates" type="button" class="outline icon">›</button>
+            </div>
+          </div>
+          <div id="dates" class="date-scroll" aria-label="Appointment dates"></div>
+          <h3 id="time-heading">Available times</h3>
+          <div id="slots" class="slot-scroll" aria-labelledby="time-heading"></div>
+        </div>
+        <p id="picker-status" role="status">Loading available dates…</p>
+      </div>
+      <div id="details" hidden>
+        <button id="back" class="text-button" type="button">← Change time</button>
+        <h2 tabindex="-1" id="details-heading">Your details</h2>
+        <p class="booking-selection" id="selected"></p>
+        <form id="booking-form">
+          <label>Full name <input name="name" autocomplete="name" maxlength="100" required></label>
+          <label>Email address <input name="email" autocomplete="email" type="email" maxlength="254" required></label>
+          <label>What would you like to discuss? <span class="muted">(optional)</span><textarea name="notes" maxlength="500" rows="3"></textarea></label>
+          <p id="booking-error" role="alert"></p>
+          <button class="primary" type="submit">Confirm appointment</button>
+        </form>
+      </div>
+      <div id="confirmation" hidden>
+        <h2 tabindex="-1" id="confirmation-heading">Appointment confirmed</h2>
+        <p id="confirmation-time" class="booking-selection"></p>
+        <p id="confirmation-note" class="muted"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
